@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+/*
+  Dossiê Acadêmico & Técnico — Design System
+  Paleta com contraste absoluto garantido e suporte a PT, EN, FR.
+*/
+
+:root {
+  /* Paper Mode (Light) */
+  --bg: #F9F9F6;
+  --raised: #FFFFFF;
+  --edge: #E2DFD6;
+  --edge-heavy: #1F2328;
+  --txt: #191B1F;
+  --muted: #57606A;
+  --accent: #1B4965; /* Azul Acadêmico Oxford */
+  --accent-muted: #E8ECEF;
+
+  /* Botões com contraste infalível */
+  --btn-primary-bg: #191B1F;
+  --btn-primary-txt: #FFFFFF;
+  --btn-primary-hover: #343A40;
+
+  --btn-secondary-bg: #FFFFFF;
+  --btn-secondary-txt: #191B1F;
+  --btn-secondary-border: #191B1F;
+  --btn-secondary-hover: #EFECE6;
+
+  --btn-outline-bg: transparent;
+  --btn-outline-txt: #191B1F;
+  --btn-outline-border: #C8C4B8;
+  --btn-outline-hover: #E8E4DA;
+}
+
+.dark {
+  /* Terminal Mode (Dark) */
+  --bg: #0B0E14;
+  --raised: #141822;
+  --edge: #262D3D;
+  --edge-heavy: #F0F4F8;
+  --txt: #F0F4F8;
+  --muted: #8E9BAE;
+  --accent: #6C9BCF; /* Azul Aço Suave */
+  --accent-muted: #1A2234;
+
+  /* Botões com contraste infalível */
+  --btn-primary-bg: #F0F4F8;
+  --btn-primary-txt: #0B0E14;
+  --btn-primary-hover: #DDE5ED;
+
+  --btn-secondary-bg: #141822;
+  --btn-secondary-txt: #F0F4F8;
+  --btn-secondary-border: #6C7A92;
+  --btn-secondary-hover: #1E2433;
+
+  --btn-outline-bg: transparent;
+  --btn-outline-txt: #F0F4F8;
+  --btn-outline-border: #2E3649;
+  --btn-outline-hover: #1E2433;
+}
+
+@theme {
+  --font-serif: var(--font-serif), Georgia, Cambria, 'Times New Roman', serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--txt);
+  transition: background-color 0.2s ease, color 0.2s ease;
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* Header translúcido */
+.bg-blur {
+  background-color: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Botões utilitários de alto contraste */
+.btn-primary {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-txt) !important;
+  border: 1px solid var(--btn-primary-bg);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover) !important;
+  border-color: var(--btn-primary-hover);
+}
+
+.btn-secondary {
+  background-color: var(--btn-secondary-bg) !important;
+  color: var(--btn-secondary-txt) !important;
+  border: 1.5px solid var(--btn-secondary-border);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  background-color: var(--btn-secondary-hover) !important;
+}
+
+.btn-outline {
+  background-color: var(--btn-outline-bg) !important;
+  color: var(--btn-outline-txt) !important;
+  border: 1px solid var(--btn-outline-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+.btn-outline:hover {
+  background-color: var(--btn-outline-hover) !important;
+}
+
+/* Scrollbar técnica e retangular */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+  border-left: 1px solid var(--edge);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--edge-heavy);
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.font-serif {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Marca d'água técnica suave */
+.tech-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, color-mix(in srgb, var(--edge) 45%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--edge) 45%, transparent) 1px, transparent 1px);
+}
